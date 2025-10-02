@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vitrine des Voitures</title>
+  <meta name="description" content="Un site vitrine statique pour présenter des voitures." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#98a0b3; --accent:#ff3b3b;
+      --radius:12px; --maxw:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef6;background:linear-gradient(180deg,#071021 0%, #071a2a 100%);-webkit-font-smoothing:antialiased}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#021824}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);padding:10px 14px;border-radius:10px;color:#021824;text-decoration:none;font-weight:700}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:36px 0}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .lead{color:var(--muted);line-height:1.6}
+    .controls{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef6;text-decoration:none}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .preview{height:320px;border-radius:10px;background:linear-gradient(180deg,#071427,#0b2130);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+    .feature h3{margin:6px 0 0}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{height:160px;border-radius:10px;background:linear-gradient(135deg,#09202a,#071426);display:flex;align-items:center;justify-content:center;color:#e6eef6;font-weight:700}
+
+    footer{padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      nav{display:none}
+      .grid{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .logo{width:40px;height:40px}
+      .hero h1{font-size:28px}
+    }
+
+    .flex{display:flex;gap:12px;align-items:center}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <div style="font-weight:800">Vitrine des Voitures</div>
+          <div class="muted" style="font-size:13px">Présentation des plus beaux modèles</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Avantages</a>
+        <a href="#portfolio">Modèles</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#">Catalogue</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Découvrez notre collection de voitures d’exception</h1>
+          <p class="lead">Bienvenue sur la vitrine des voitures. Nous mettons en avant des modèles prestigieux, modernes et intemporels. Explorez nos fonctionnalités et découvrez nos véhicules phares.</p>
+          <div class="controls">
+            <a class="btn" href="#features">Nos avantages</a>
+            <a class="btn" href="#portfolio">Voir les modèles</a>
+          </div>
+        </div>
+        <aside class="card">
+          <div class="preview">Image de voiture</div>
+          <div style="display:flex;justify-content:space-between;margin-top:12px;align-items:center">
+            <div class="pill">Luxe • Performance</div>
+            <div class="muted" style="font-size:13px">Qualité garantie</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features">
+        <h2 style="margin-bottom:12px">Pourquoi nous choisir ?</h2>
+        <div class="features">
+          <div class="card feature">
+            <strong>Design innovant</strong>
+            <p class="muted">Des voitures au style moderne et raffiné.</p>
+          </div>
+          <div class="card feature">
+            <strong>Performance</strong>
+            <p class="muted">Des moteurs puissants et une conduite exceptionnelle.</p>
+          </div>
+          <div class="card feature">
+            <strong>Fiabilité</strong>
+            <p class="muted">Des modèles sélectionnés pour leur durabilité et sécurité.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <h2 style="margin-bottom:12px">Nos modèles</h2>
+        <div class="grid">
+          <div class="thumb card">SUV Premium</div>
+          <div class="thumb card">Berline Luxe</div>
+          <div class="thumb card">Sportive GT</div>
+          <div class="thumb card">Électrique Moderne</div>
+          <div class="thumb card">Cabriolet</div>
+          <div class="thumb card">Collection Vintage</div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:28px">
+        <h2>Contactez-nous</h2>
+        <div class="card" style="margin-top:12px;display:grid;grid-template-columns:1fr 320px;gap:18px">
+          <form onsubmit="handleContact(event)">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label class="muted">Nom</label>
+              <input required type="text" name="name" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+              <label class="muted">Email</label>
+              <input required type="email" name="email" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+              <label class="muted">Message</label>
+              <textarea required name="message" rows="4" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit"></textarea>
+              <div style="display:flex;gap:10px"><button class="btn" type="submit">Envoyer</button><div class="muted" style="align-self:center;font-size:13px">(simulé)</div></div>
+            </div>
+          </form>
+          <aside style="padding:12px">
+            <h3 style="margin:0 0 8px">Informations</h3>
+            <p class="muted">Remplissez ce formulaire pour recevoir notre catalogue complet ou planifier un essai.</p>
+            <div style="margin-top:12px" class="muted">Adresse • Téléphone • Réseaux sociaux</div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="muted">© "Votre Nom" — Vitrine des Voitures</div>
+      <div class="muted">Déployez : GitHub Pages / Netlify / Vercel</div>
+    </footer>
+  </div>
+
+  <script>
+    function handleContact(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form));
+      alert('Formulaire simulé — données:\n' + JSON.stringify(data, null, 2));
+      form.reset();
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          ev.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
